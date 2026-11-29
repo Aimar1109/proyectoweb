@@ -91,7 +91,7 @@ class Command(BaseCommand):
             e = EstadisticaPartido(
                 jugador=j, partido=partido, minutos=m, goles=goles.get(i, 0),
                 amarillas=amarillas, rojas=rojas,
-                porteria_cero=bool(portero and j.id == portero.id and en_contra == 0 and m >= 60))
+                porteria_cero=bool(en_contra == 0 and m >= 60))
             e.calcular_puntos()
             filas.append(e)
         return filas

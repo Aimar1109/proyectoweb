@@ -276,20 +276,47 @@ class EstadisticaPartido(models.Model):
     def __str__(self):
         return f"{self.jugador} - {self.partido}"
 
-    def calcular_puntos(self):
-        self.puntos = 0
-        if self.minutos > 60:
-            self.puntos += 2
-        elif self.minutos > 0:
-            self.puntos += 1
-        if self.goles > 0:
-            self.puntos += 4*self.goles
-        if self.rojas > 0:
-            self.puntos -= 4
-        elif self.amarillas > 0:
-            self.puntos -= 2
-        if self.porteria_cero:
-           self.puntos += 2
+    PUNTOS_GOL = {
+        Jugador.Posicion.PORTERO: 6,
+        Jugador.Posicion.DEFENSA: 6,
+        Jugador.Posicion.CENTROCAMPISTA: 5,
+        Jugador.Posicion.DELANTERO: 4,
+    }
+    PUNTOS_PORTERIA_CERO = {
+        Jugador.Posicion.PORTERO: 4,
+        Jugador.Posicion.DEFENSA: 3,
+        Jugador.Posicion.CENTROCAMPISTA: 2,
+        Jugador.Posicion.DELANTERO: 1,
+    }
 
+    def calcular_puntos(self):
+        posicion = self.jugador.posicion
+        puntos = 0
+
+        # Minutos jugados (LaLiga Fantasy: >= 60 min -> +2, 1-59 min -> +1)
+        if self.minutos >= 60:
+            puntos += 2
+        elif self.minutos > 0:
+            puntos += 1
+
+        # Goles según posición (POR/DEF +6, MED +5, DEL +4)
+        if self.goles > 0:
+            puntos += self.goles * self.PUNTOS_GOL.get(posicion, 4)
+
+        # Portería a cero si disputa al menos 60 minutos (POR +4, DEF +3, MED +2, DEL +1)
+        if self.porteria_cero and self.minutos >= 60:
+            puntos += self.PUNTOS_PORTERIA_CERO.get(posicion, 0)
+
+        # Tarjetas (amarilla -1, doble amarilla -3, roja directa -3)
+        if self.rojas > 0:
+            puntos -= 3
+            if self.amarillas == 1:
+                puntos -= 1
+        elif self.amarillas >= 2:
+            puntos -= 3
+        elif self.amarillas == 1:
+            puntos -= 1
+
+        self.puntos = puntos
         return self.puntos
         

@@ -167,6 +167,8 @@ class Command(BaseCommand):
             r for r in comp
             if "INFANTIL" not in r["Categoría"].upper()
             and "INFANTIL" not in r["Competición"].upper()
+            and not re.search(r"FEMENIN|\bFEM\b", r["Categoría"].upper())
+            and not re.search(r"FEMENIN|\bFEM\b", r["Competición"].upper())
         ]
         # ---- Qué grupos entran
         con_calendario = {r["cod_grupo"] for r in jor} | {r["cod_grupo"] for r in par}
