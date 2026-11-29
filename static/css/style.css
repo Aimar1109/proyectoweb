@@ -1728,3 +1728,38 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* VIDEO DEMO ALINEACIÓN EN INICIO */
+
+.demo-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.demo-cabecera h2 {
+    margin: 0 0 6px;
+}
+
+.demo-cabecera .meta {
+    margin: 0;
+}
+
+.demo-video-card {
+    padding: 12px;
+    background: white;
+    border: 1px solid #d9e0d9;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(18, 53, 29, 0.08);
+}
+
+.demo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: #f7f9f6;
+}

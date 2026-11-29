@@ -112,6 +112,26 @@
         </div>
     </section>
 
+    <!-- DEMO ALINEACIÓN -->
+    <section class="section">
+        <div class="demo-cabecera">
+            <div>
+                <h2>Así se monta tu alineación</h2>
+                <p class="meta">Pulsa en cada posición del campo 4-3-3, filtra jugadores reales y guarda tu once para la jornada.</p>
+            </div>
+            <a href="{% if user.is_authenticated %}{% url 'mis_grupos' %}{% else %}{% url 'registro' %}{% endif %}" class="btn-secondary">
+                Probar ahora →
+            </a>
+        </div>
+
+        <div class="card demo-video-card">
+            <video class="demo-video" autoplay muted loop playsinline controls preload="metadata">
+                <source src="{% static 'video/alineacion_demo.mp4' %}" type="video/mp4">
+                Tu navegador no soporta la reproducción de vídeo HTML5.
+            </video>
+        </div>
+    </section>
+
     <!-- PRÓXIMAS JORNADAS -->
     {% if proximas_jornadas %}
     <section class="section" id="proximas-jornadas">
