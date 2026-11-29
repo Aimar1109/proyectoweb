@@ -1749,17 +1749,575 @@ a {
 }
 
 .demo-video-card {
-    padding: 12px;
+    padding: 0;
+    overflow: hidden;
     background: white;
-    border: 1px solid #d9e0d9;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(18, 53, 29, 0.08);
+    border: 1px solid #d2ddd3;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(18, 53, 29, 0.10);
+}
+
+.demo-video-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    background: #f1f5f1;
+    border-bottom: 1px solid #dce5dc;
+}
+
+.demo-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c5d4c6;
+}
+
+.demo-dot:first-child { background: #e57373; }
+.demo-dot:nth-child(2) { background: #f5c26b; }
+.demo-dot:nth-child(3) { background: #66bb6a; }
+
+.demo-bar-title {
+    margin-left: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #516154;
 }
 
 .demo-video {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 8px;
     background: #f7f9f6;
+}
+
+/* ==========================================================================
+   RETOQUES ESTÉTICOS + PALETA VERDE BOSQUE & GRAFITO (60-30-10)
+   60% Neutro piedra (#f5f6f7 / #ffffff)
+   30% Verde Bosque (#195b24 — identidad)
+   10% Grafito (#263038 — acciones y contraste sobrio)
+   ========================================================================== */
+
+:root {
+    --bg-neutral: #f5f6f7;
+    --surface: #ffffff;
+    --border-neutral: #dde2e6;
+    --ink: #1a2420;
+    --ink-muted: #5a656d;
+
+    --green: #195b24;
+    --green-dark: #13451b;
+    --green-soft: #eaf3ec;
+
+    --graphite: #263038;
+    --graphite-hover: #1b2329;
+    --graphite-soft: #eaeef1;
+    --graphite-border: #cfd7dd;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    background-color: var(--bg-neutral);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+}
+
+/* Centrar vistas sin .container (mis_grupos, crear_grupo, unirse_grupo) */
+main > h1,
+main > p,
+main > .acciones,
+main > .lista-grupos,
+main > .formulario,
+main > .vacio,
+main > .aviso {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+a {
+    color: var(--green);
+}
+
+.stats strong,
+.puntos-equipo,
+.al-num,
+.podio-pts,
+.resultado {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Navbar sticky: verde bosque sobrio */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    flex-wrap: wrap;
+    background: linear-gradient(90deg, #165020 0%, #195b24 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 10px 28px;
+    gap: 12px 26px;
+    box-shadow: 0 3px 14px rgba(18, 53, 29, 0.14);
+}
+
+.navbar-logo {
+    height: 56px;
+    width: auto;
+    transition: transform 0.18s ease;
+}
+
+.navbar-logo:hover {
+    transform: scale(1.04);
+}
+
+.navbar a {
+    font-size: 15.5px;
+    font-weight: 600;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.navbar-links,
+.navbar-auth {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    min-width: 0;
+}
+
+.navbar-links > a,
+.navbar-grupo-nav > a {
+    padding: 7px 13px;
+    border-radius: 999px;
+}
+
+.navbar-links > a:hover,
+.navbar-grupo-nav > a:hover {
+    background: rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+}
+
+.navbar a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.22);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.navbar-grupo-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+}
+
+.navbar-grupo {
+    padding: 5px 12px 5px 16px;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 14px;
+    font-weight: 700;
+    color: #dcfce7;
+}
+
+.btn-registro {
+    background: #ffffff;
+    color: var(--graphite) !important;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-registro:hover {
+    background: var(--graphite-soft);
+    color: var(--graphite-hover) !important;
+    text-decoration: none !important;
+    transform: translateY(-1px);
+}
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--graphite);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-logout:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Profundidad sutil en tarjetas sobre fondo piedra */
+.card,
+.al-card,
+.clasif-caja,
+.formulario,
+.login-card {
+    background: var(--surface);
+    border-color: var(--border-neutral);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(26, 36, 32, 0.05);
+}
+
+.grid-two .card,
+.grid-three .card,
+.pj-card,
+.grupo,
+.podio-puesto {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.grid-two .card:hover,
+.grid-three .card:hover,
+.pj-card:hover,
+.grupo:hover,
+.podio-puesto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(26, 36, 32, 0.08);
+    border-color: #c2ccd4;
+}
+
+/* Botones principales: Grafito sobrio y moderno */
+.btn-primary,
+.boton,
+.login-card button {
+    border-radius: 8px;
+    border-color: var(--graphite);
+    background: linear-gradient(180deg, #35414b 0%, var(--graphite) 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(38, 48, 56, 0.22);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.btn-primary:hover,
+.boton:hover,
+.login-card button:hover {
+    background: linear-gradient(180deg, var(--graphite) 0%, var(--graphite-hover) 100%);
+    border-color: var(--graphite-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(38, 48, 56, 0.28);
+}
+
+/* Botones secundarios: borde verde bosque limpio */
+.btn-secondary,
+.boton-sec {
+    border-radius: 8px;
+    background: var(--surface);
+    border-color: var(--green);
+    color: var(--green) !important;
+    box-shadow: none;
+    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-secondary:hover,
+.boton-sec:hover {
+    background: var(--green-soft);
+    border-color: var(--green-dark);
+    color: var(--green-dark) !important;
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+/* Detalles de contraste Verde Bosque + Grafito */
+
+/* 1. Pasos 1-2-3 en Grafito suave */
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--graphite-soft);
+    color: var(--graphite);
+    border: 1px solid var(--graphite-border);
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* 2. Versos y marcadores */
+.partido-vs,
+.pj-vs {
+    color: #475569;
+}
+
+.tabla-jornadas .resultado {
+    color: var(--graphite);
+}
+
+/* 3. Etiquetas de posición, categoría y fechas */
+.al-pos,
+.pj-cat {
+    background: var(--graphite-soft);
+    color: var(--graphite);
+    border: 1px solid var(--graphite-border);
+}
+
+.pj-fecha {
+    color: var(--green-dark);
+    background: var(--green-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+.pj-chip {
+    border-color: var(--border-neutral);
+    color: var(--ink);
+}
+
+.pj-chip:hover {
+    background: var(--graphite-soft);
+    border-color: var(--graphite);
+    color: var(--graphite);
+}
+
+.pj-chip.activo {
+    background: var(--graphite);
+    border-color: var(--graphite);
+    color: #ffffff;
+}
+
+/* 4. Puntos y puestos destacados */
+.tabla-liga .puntos-equipo,
+.al-tabla .al-num,
+.jornada-item.activa .jornada-pts {
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.al-puntos {
+    background: var(--graphite);
+    color: #ffffff;
+}
+
+.puesto-badge.top {
+    background: var(--green-soft);
+    color: var(--green-dark);
+}
+
+/* 5. Camisetas elegidas en el campo: Grafito elegante sobre césped verde */
+.al-hueco.lleno .al-camiseta path {
+    fill: var(--graphite);
+    stroke: #ffffff;
+}
+
+.al-hueco.lleno .al-camiseta text {
+    fill: #ffffff;
+}
+
+.al-tabla tr.elegida td {
+    background: var(--green-soft);
+}
+
+.al-tabla input[type="checkbox"] {
+    accent-color: var(--graphite);
+}
+
+.al-pie {
+    background: var(--graphite-soft);
+    border: 1px solid var(--graphite-border);
+    color: var(--ink);
+}
+
+.codigo {
+    background: var(--graphite-soft);
+    color: var(--graphite);
+    border: 1px solid var(--graphite-border);
+}
+
+/* 6. Portadas de liga y estadísticas: Verde Bosque hacia Grafito */
+.stats,
+.liga-portada {
+    background: linear-gradient(135deg, #195b24 0%, #1d4a2a 55%, #263038 100%);
+    box-shadow: 0 8px 24px rgba(26, 36, 32, 0.14);
+}
+
+.temp-card {
+    border-color: var(--border-neutral);
+    border-left: 5px solid var(--green);
+}
+
+.temp-card-titulo {
+    color: var(--ink);
+}
+
+.temp-card-extra {
+    color: var(--graphite);
+}
+
+/* 7. Podio minimalista: Verde Bosque (1º), Grafito (2º), Piedra (3º) */
+.podio-primero {
+    background: linear-gradient(155deg, #195b24 0%, #13451b 100%);
+    border: 1px solid #13451b;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(25, 91, 36, 0.22);
+}
+
+.podio-primero .podio-pos {
+    background: #ffffff;
+    color: var(--green-dark);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.podio-primero .podio-pts small {
+    color: #dcfce7;
+}
+
+.podio-segundo {
+    border-top: 4px solid var(--graphite);
+}
+
+.podio-segundo .podio-pos {
+    background: var(--graphite-soft);
+    color: var(--graphite);
+}
+
+.podio-tercero {
+    border-top: 4px solid #94a3b8;
+}
+
+.podio-tercero .podio-pos {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.podio-pts {
+    color: var(--graphite);
+}
+
+.podio-puesto.es-yo:not(.podio-primero) {
+    background: var(--green-soft);
+    border: 2px solid var(--green);
+}
+
+/* Botón volver en portada de clasificación */
+.clasif-portada .btn-registro {
+    background: #ffffff;
+    color: var(--graphite) !important;
+    box-shadow: none;
+}
+
+.clasif-portada .btn-registro:hover {
+    background: var(--graphite-soft);
+    color: var(--graphite-hover) !important;
+}
+
+/* Footer pegado al fondo */
+.footer {
+    margin-top: auto;
+    background: var(--surface);
+    border-top: 1px solid var(--border-neutral);
+    color: var(--ink-muted);
+}
+
+/* Salvaguardas responsive para grupos y alineación */
+.al-grid {
+    grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+}
+
+.al-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.al-filtros > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.al-filtros select,
+.al-filtros input {
+    max-width: 100%;
+}
+
+.al-scroll,
+.clasif-caja {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 860px) {
+    .al-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    main {
+        padding: 18px 12px;
+    }
+
+    .container {
+        padding: 20px 6px 32px;
+    }
+
+    .navbar {
+        padding: 10px 16px;
+        justify-content: space-between;
+    }
+
+    .navbar-logo {
+        height: 46px;
+    }
+
+    .navbar-auth {
+        margin-left: auto;
+        order: 2;
+    }
+
+    .navbar-links {
+        order: 3;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .navbar-grupo-nav {
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .navbar-grupo {
+        width: 100%;
+        padding: 0 0 2px;
+        border-left: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .al-card {
+        padding: 12px;
+    }
+
+    .al-etiqueta {
+        font-size: 11px;
+        padding: 2px 5px;
+    }
+
+    .al-tabla th,
+    .al-tabla td {
+        padding: 8px 6px;
+        font-size: 13px;
+    }
+
+    .al-pie .boton {
+        width: 100%;
+    }
 }
