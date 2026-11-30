@@ -435,3 +435,6 @@ def jornadas_liga(request, pk):
         "liga": liga,
         "jornadas": jornadas,
     })
+
+def informacion(request):
+    return render(request, 'fantasy/informacion.html')

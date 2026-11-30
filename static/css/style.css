@@ -2401,7 +2401,7 @@ a {
 }
 
 /* FONDO PERSONALIZADO EN INICIO (index.html) */
-body.page-index {
+body{
     background-color: var(--bg-neutral);
     background-image:
         linear-gradient(180deg, rgba(245, 246, 247, 0.22) 0%, rgba(245, 246, 247, 0.38) 100%),
@@ -2421,4 +2421,49 @@ body.page-index .card {
     body.page-index {
         background-attachment: scroll;
     }
+}
+
+/* ===== Página Información ===== */
+.info-scroll {
+    overflow-x: auto;
+}
+
+.info-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+
+.info-tabla th,
+.info-tabla td {
+    padding: 14px 24px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.info-tabla th {
+    font-weight: 700;
+}
+
+.info-tabla th.num,
+.info-tabla td.num {
+    text-align: center;
+}
+
+.info-tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.info-lista {
+    margin: 12px 0 0;
+    padding-left: 24px;
+}
+
+.info-lista li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.info-aviso {
+    margin-top: 24px;
 }

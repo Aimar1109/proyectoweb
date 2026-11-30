@@ -32,4 +32,6 @@ urlpatterns = [
     path("grupos/membresia/<int:pk>/puntos/", views.lista_puntos, name="lista_puntos"),
     path("grupos/membresia/<int:pk>/puntos/<int:jornada_pk>/", views.lista_puntos, name="lista_puntos"),
 
+    path('informacion/', views.informacion, name='informacion'),
+
 ]

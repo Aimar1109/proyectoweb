@@ -1,0 +1,173 @@
+{% extends 'fantasy/base.html' %}
+{% load static %}
+
+{% block title %}Información - Fantasy Ligas Vascas{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- PRESENTACIÓN -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Información</h1>
+            <p>
+                Euskal Fantasy es una aplicación web de fútbol fantasy basada en las
+                ligas vizcaínas de la FVF. Cada jornada eliges una alineación de 11
+                jugadores reales de la liga, ellos puntúan según sus estadísticas en
+                los partidos y compites en la clasificación contra tu grupo de amigos.
+            </p>
+            <div class="hero-buttons">
+                <a href="{% if user.is_authenticated %}{% url 'mis_grupos' %}{% else %}{% url 'registro' %}{% endif %}" class="btn-primary">
+                    Empezar a jugar
+                </a>
+                <a href="{% url 'ligas_actuales' %}" class="btn-secondary">
+                    Ver ligas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUÉ ES -->
+    <section class="section">
+        <h2>¿Qué es Euskal Fantasy?</h2>
+        <div class="card">
+            <p>
+                Somos un equipo de jóvenes aficionados al fútbol que hemos jugado
+                al Fantasy de La Liga. Nos dimos cuenta de que no existía una propuesta
+                equivalente para las ligas vizcaínas, en las que nosotros mismos competimos,
+                así que hemos creado una que permite competir con amigos y compañeros usando
+                a los jugadores que conocen.
+            </p>
+        </div>
+    </section>
+
+    <!-- CÓMO SE JUEGA -->
+    <section class="section">
+        <h2>Cómo se juega</h2>
+
+        <div class="grid-three">
+            <div class="card">
+                <span class="step-number">1</span>
+                <h3>Crea o únete a un grupo</h3>
+                <p>
+                    Crea un grupo privado para tu liga o únete a uno con el código de
+                    invitación de 8 caracteres. Cada grupo admite hasta 30 miembros.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="step-number">2</span>
+                <h3>Monta tu once</h3>
+                <p>
+                    En cada jornada eliges 11 jugadores en formación 1-4-3-3: un portero,
+                    cuatro defensas, tres centrocampistas y tres delanteros. Si ya tenías
+                    alineación en la jornada anterior, se precarga automáticamente.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="step-number">3</span>
+                <h3>Suma puntos</h3>
+                <p>
+                    Cuando se registran las estadísticas de los partidos, se calculan los
+                    puntos de cada jugador. La suma de tus 11 jugadores son tus puntos de
+                    la jornada, que se acumulan en la clasificación.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PUNTUACIÓN -->
+    <section class="section">
+        <h2>Sistema de puntuación</h2>
+        <p class="meta">
+            Los puntos de cada jugador dependen de su posición en el campo
+            (POR, DEF, MED o DEL) y de lo que haga en el partido.
+        </p>
+
+        <div class="grid-two">
+
+            <div class="card">
+                <h3>Minutos jugados</h3>
+                <ul class="info-lista">
+                    <li><strong>2 puntos</strong> si juega 60 minutos o más.</li>
+                    <li><strong>1 punto</strong> si juega entre 1 y 59 minutos.</li>
+                    <li><strong>0 puntos</strong> si no juega.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Tarjetas</h3>
+                <ul class="info-lista">
+                    <li><strong>−1 punto</strong> por tarjeta amarilla.</li>
+                    <li><strong>−3 puntos</strong> por doble amarilla o roja directa.</li>
+                    <li><strong>−4 puntos</strong> si recibe una amarilla y después una roja directa.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="card info-aviso">
+            <h3>Goles y portería a cero por posición</h3>
+            <div class="info-scroll">
+                <table class="info-tabla">
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th class="num">Puntos por gol</th>
+                            <th class="num">Portería a cero*</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Portero (POR)</td><td class="num">6</td><td class="num">4</td></tr>
+                        <tr><td>Defensa (DEF)</td><td class="num">6</td><td class="num">3</td></tr>
+                        <tr><td>Centrocampista (MED) </td><td class="num">5</td><td class="num">2</td></tr>
+                        <tr><td>Delantero (DEL)</td><td class="num">4</td><td class="num">1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        <div class="card info-aviso">
+            <h3>Fórmula</h3>
+            <p>
+                Puntos del jugador = puntos por minutos + (puntos por gol según posición × goles)
+                + bonificación de portería a cero según posición − penalización por tarjetas.
+            </p>
+        </div>
+    </section>
+
+    <!-- CLASIFICACIÓN EXPLICACIÓN -->
+    <section class="section">
+        <h2>Clasificación y grupos</h2>
+        <div class="card">
+            <p>
+                Los puntos de cada jornada se acumulan y determinan tu posición en la
+                clasificación de tu grupo, que muestra un podio con los tres primeros y la
+                tabla completa ordenada por puntos. Además, puedes consultar el desglose de
+                puntos de cada jornada en la sección <strong>Mis puntos</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONSULTA CLUBES Y LIGAS -->
+    <section class="section">
+        <h2>Explora</h2>
+        <div class="grid-two">
+            <div class="card">
+                <h3>Clubes</h3>
+                <p>Consulta los clubes, sus equipos y sus plantillas.</p>
+                <a href="{% url 'lista_clubes' %}">Ver clubes →</a>
+            </div>
+
+            <div class="card">
+                <h3>Ligas</h3>
+                <p>Consulta las ligas actuales, sus jornadas y los resultados de los partidos.</p>
+                <a href="{% url 'ligas_actuales' %}">Ver ligas →</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

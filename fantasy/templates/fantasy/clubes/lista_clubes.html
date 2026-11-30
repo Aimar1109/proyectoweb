@@ -1,4 +1,5 @@
 {% extends 'fantasy/base.html' %}
+{% load static %}
 
 {% block title %}Clubes - Fantasy Ligas Vascas{% endblock %}
 
@@ -7,7 +8,8 @@
 <div class="container">
 
     <section class="section">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
             <div>
                 <h1>Lista de clubes</h1>
                 <p>Consulta los clubes inscritos, sus equipos y sus plantillas.</p>
@@ -20,21 +22,27 @@
 
         <div class="grid-three">
             {% for club in clubes %}
-                <div class="card">
-                    <span class="step-number">{{ forloop.counter }}</span>
-                    <h3>{{ club.nombre }}</h3>
-                    <p>
-                        Explora los equipos y jugadores disponibles de este club.
-                    </p>
-                    <a href="{% url 'detalle_club' club.pk %}">
-                        Ver club →
-                    </a>
-                </div>
+            <div class="card">
+                {% static 'img/escudos/NO.png' as escudo_no %}
+                {% if club %}
+                <img src="{% static 'img/escudos/'|add:club.escudo %}" alt="Escudo de {{ club.nombre }}"
+                    class="club-escudo" onerror="this.onerror=null; this.src='{{ escudo_no }}'">
+                {% else %}
+                <img src="{{ escudo_no }}" alt="Escudo de {{ club.nombre }}" class="club-escudo">
+                {% endif %}
+                <h3>{{ club.nombre }}</h3>
+                <p>
+                    Explora los equipos y jugadores disponibles de este club.
+                </p>
+                <a href="{% url 'detalle_club' club.pk %}">
+                    Ver club →
+                </a>
+            </div>
             {% empty %}
-                <div class="card">
-                    <h3>Sin clubes</h3>
-                    <p>No hay clubes registrados en este momento.</p>
-                </div>
+            <div class="card">
+                <h3>Sin clubes</h3>
+                <p>No hay clubes registrados en este momento.</p>
+            </div>
             {% endfor %}
         </div>
     </section>
