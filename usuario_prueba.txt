@@ -1,0 +1,2 @@
+email: demo0001@fantasy-demo.invalid
+contraseña: FantasyDemo2026!
