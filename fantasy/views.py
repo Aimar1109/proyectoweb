@@ -296,10 +296,14 @@ def alineacion(request, pk):
 
     request.session["grupo_activo_id"] = grupo.pk
 
-    jornada = (grupo.liga.jornadas.filter(partidos__goles_local__isnull=True)
-                                    .order_by("numero")
-                                    .first()
-                                    )
+    hoy = timezone.localdate()
+    jornada = (
+        grupo.liga.jornadas
+        .filter(fecha_inicio__gt=hoy)
+        .exclude(partidos__goles_local__isnull=False)
+        .order_by("fecha_inicio", "numero")
+        .first()
+    )
 
     if request.method == "POST" and jornada:
 
