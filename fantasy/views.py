@@ -133,7 +133,7 @@ def lista_clubes(request):
 
 def detalle_club(request,pk):
     club = get_object_or_404(Club,pk=pk)
-    equipos = club.equipos.all().order_by("nombre")
+    equipos = club.equipos.all().select_related("liga").order_by("liga__categoria", "nombre")
 
     return render(request,"fantasy/clubes/detalle_club.html",{"club":club,"equipos":equipos})
 

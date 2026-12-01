@@ -27,7 +27,7 @@
     <div class="lista-grupos">
         {% for equipo in equipos %}
         <a href="{% url 'detalle_equipo' equipo.pk %}" class="grupo">
-            <strong>{{ equipo.nombre }}</strong>
+            <strong>{{equipo.liga.categoria |upper }} - {{ equipo.nombre}}</strong>
         </a>
         {% empty %}
         <div class="vacio">
